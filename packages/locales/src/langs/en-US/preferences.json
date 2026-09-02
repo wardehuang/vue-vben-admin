@@ -126,6 +126,16 @@
   "theme": {
     "title": "Theme",
     "radius": "Radius",
+    "fontFamily": "Font Family",
+    "fontFamilyTip": "Adjust global font family with real-time preview",
+    "fontFamilyOptions": {
+      "system": "System Default (Segoe UI)",
+      "arial": "Arial",
+      "microsoftYahei": "Microsoft YaHei",
+      "lxgwWenKai": "LXGW WenKai",
+      "smileySans": "Smiley Sans",
+      "alibabaPuHuiTi": "Alibaba PuHuiTi"
+    },
     "fontSize": "Font Size",
     "fontSizeTip": "Adjust global font size with real-time preview",
     "light": "Light",

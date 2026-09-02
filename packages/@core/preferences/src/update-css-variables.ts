@@ -3,7 +3,11 @@ import type { Preferences } from './types';
 import { generatorColorVariables } from '@vben-core/shared/color';
 import { updateCSSVariables as executeUpdateCSSVariables } from '@vben-core/shared/utils';
 
-import { BUILT_IN_THEME_PRESETS } from './constants';
+import {
+  BUILT_IN_THEME_PRESETS,
+  loadFontFamilyStylesheet,
+  resolveFontFamilyCss,
+} from './constants';
 
 /**
  * 更新主题的 CSS 变量以及其他 CSS 变量
@@ -78,6 +82,15 @@ function updateCSSVariables(preferences: Preferences) {
       '--menu-font-size',
       `calc(${fontSize}px * 0.875)`,
     );
+  }
+
+  // 更新字体族
+  if (Reflect.has(theme, 'fontFamily')) {
+    document.documentElement.style.setProperty(
+      '--font-family',
+      resolveFontFamilyCss(theme.fontFamily),
+    );
+    loadFontFamilyStylesheet(theme.fontFamily);
   }
 }
 

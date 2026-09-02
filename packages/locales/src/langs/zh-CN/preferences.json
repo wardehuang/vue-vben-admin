@@ -126,6 +126,16 @@
   "theme": {
     "title": "主题",
     "radius": "圆角",
+    "fontFamily": "字体族",
+    "fontFamilyTip": "调整全局字体，实时预览效果",
+    "fontFamilyOptions": {
+      "system": "系统默认 (Segoe UI)",
+      "arial": "Arial",
+      "microsoftYahei": "微软雅黑",
+      "lxgwWenKai": "霞鹜文楷",
+      "smileySans": "得意黑",
+      "alibabaPuHuiTi": "阿里巴巴普惠体"
+    },
     "fontSize": "字体大小",
     "fontSizeTip": "调整全局字体大小，实时预览效果",
     "light": "浅色",

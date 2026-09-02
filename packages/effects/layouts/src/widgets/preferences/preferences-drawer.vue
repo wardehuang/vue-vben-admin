@@ -46,6 +46,7 @@ import {
   Content,
   Copyright,
   Custom,
+  FontFamily,
   FontSize,
   Footer,
   General,
@@ -93,6 +94,7 @@ const themeColorPrimary = defineModel<string>('themeColorPrimary');
 const themeBuiltinType = defineModel<BuiltinThemeType>('themeBuiltinType');
 const themeMode = defineModel<ThemeModeType>('themeMode');
 const themeRadius = defineModel<string>('themeRadius');
+const themeFontFamily = defineModel<string>('themeFontFamily');
 const themeFontSize = defineModel<number>('themeFontSize');
 const themeSemiDarkSidebar = defineModel<boolean>('themeSemiDarkSidebar');
 const themeSemiDarkSidebarSub = defineModel<boolean>('themeSemiDarkSidebarSub');
@@ -415,6 +417,9 @@ function handleCustomPreferencesUpdate(updates: CustomPreferencesRecord) {
             </Block>
             <Block :title="$t('preferences.theme.radius')">
               <Radius v-model="themeRadius" />
+            </Block>
+            <Block :title="$t('preferences.theme.fontFamily')">
+              <FontFamily v-model="themeFontFamily" />
             </Block>
             <Block :title="$t('preferences.theme.fontSize')">
               <FontSize v-model="themeFontSize" />
