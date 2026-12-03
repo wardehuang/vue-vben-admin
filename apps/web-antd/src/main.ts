@@ -1,4 +1,4 @@
-import { initPreferences } from '@vben/preferences';
+import { initPreferences, updatePreferences } from '@vben/preferences';
 import { unmountGlobalLoading } from '@vben/utils';
 
 import { overridesPreferences, preferencesExtension } from './preferences';
@@ -18,6 +18,14 @@ async function initApplication() {
     extension: preferencesExtension,
     namespace,
     overrides: overridesPreferences,
+  });
+  // Hide copyright in the preferences drawer. Write again at boot so stale
+  // localStorage cannot restore settingShow.
+  updatePreferences({
+    copyright: {
+      enable: false,
+      settingShow: false,
+    },
   });
 
   // 启动应用并挂载

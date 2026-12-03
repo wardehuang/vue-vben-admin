@@ -5,7 +5,7 @@ import type { ThemeModeType } from '@vben/types';
 
 import { watch } from 'vue';
 
-import { MoonStar, Sun, SunMoon } from '@vben/icons';
+import { MoonStar, Scroll, Sun, SunMoon } from '@vben/icons';
 import { $t } from '@vben/locales';
 import { usePreferences } from '@vben/preferences';
 
@@ -37,6 +37,10 @@ const THEME_PRESET: Array<{ icon: Component; name: ThemeModeType }> = [
     name: 'light',
   },
   {
+    icon: Scroll,
+    name: 'paper',
+  },
+  {
     icon: MoonStar,
     name: 'dark',
   },
@@ -61,28 +65,33 @@ function nameView(name: string) {
     case 'light': {
       return $t('preferences.theme.light');
     }
+    case 'paper': {
+      return $t('preferences.theme.paper');
+    }
   }
 }
 </script>
 
 <template>
-  <div class="flex w-full flex-wrap justify-between">
-    <template v-for="theme in THEME_PRESET" :key="theme.name">
-      <div
-        class="flex cursor-pointer flex-col"
-        @click="modelValue = theme.name"
-      >
+  <div>
+    <div class="grid w-full grid-cols-4 gap-2">
+      <template v-for="theme in THEME_PRESET" :key="theme.name">
         <div
-          :class="activeClass(theme.name)"
-          class="outline-box flex-center py-4"
+          class="flex cursor-pointer flex-col"
+          @click="modelValue = theme.name"
         >
-          <component :is="theme.icon" class="mx-9 size-5" />
+          <div
+            :class="activeClass(theme.name)"
+            class="outline-box flex-center py-4"
+          >
+            <component :is="theme.icon" class="size-5" />
+          </div>
+          <div class="mt-2 text-center text-xs text-muted-foreground">
+            {{ nameView(theme.name) }}
+          </div>
         </div>
-        <div class="mt-2 text-center text-xs text-muted-foreground">
-          {{ nameView(theme.name) }}
-        </div>
-      </div>
-    </template>
+      </template>
+    </div>
 
     <SwitchItem
       v-model="themeSemiDarkSidebar"

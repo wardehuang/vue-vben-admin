@@ -74,6 +74,7 @@ export {
   Redo2,
   RemoveFormatting,
   RotateCw,
+  Scroll,
   Search,
   SearchX,
   Settings,

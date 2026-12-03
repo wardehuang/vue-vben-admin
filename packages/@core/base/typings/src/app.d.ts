@@ -7,7 +7,7 @@ type LayoutType =
   | 'sidebar-mixed-nav'
   | 'sidebar-nav';
 
-type ThemeModeType = 'auto' | 'dark' | 'light';
+type ThemeModeType = 'auto' | 'dark' | 'light' | 'paper';
 
 /**
  * 偏好设置按钮位置

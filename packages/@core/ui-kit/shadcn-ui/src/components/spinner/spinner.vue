@@ -76,7 +76,7 @@ function onTransitionEnd() {
     <div
       :class="{ paused: !renderSpinner }"
       v-if="renderSpinner"
-      class="loader before:bg-primary/50 after:bg-primary relative size-12 before:absolute before:top-15 before:left-0 before:h-1.25 before:w-12 before:rounded-full before:content-[''] after:absolute after:top-0 after:left-0 after:h-full after:w-full after:rounded after:content-['']"
+      class="loader relative size-12 before:absolute before:top-15 before:left-0 before:h-1.25 before:w-12 before:rounded-full before:content-[''] after:absolute after:top-0 after:left-0 after:h-full after:w-full after:rounded after:content-['']"
     ></div>
   </div>
 </template>
@@ -94,11 +94,17 @@ function onTransitionEnd() {
 
 .loader {
   &::before {
-    animation: loader-shadow-ani 0.5s linear infinite;
+    background: hsl(212 100% 45% / 50%);
+    animation:
+      loader-shadow-ani 0.5s linear infinite,
+      loader-shadow-color-ani 2.8s linear infinite;
   }
 
   &::after {
-    animation: loader-jump-ani 0.5s linear infinite;
+    background: hsl(212 100% 45%);
+    animation:
+      loader-jump-ani 0.5s linear infinite,
+      loader-color-ani 2.8s linear infinite;
   }
 }
 
@@ -133,6 +139,69 @@ function onTransitionEnd() {
 
   50% {
     transform: scale(1.2, 1);
+  }
+}
+
+/* COLOR_PRESETS: default / violet / pink / yellow / sky-blue / green / zinc */
+@keyframes loader-color-ani {
+  0%,
+  100% {
+    background: hsl(212 100% 45%);
+  }
+
+  14.285% {
+    background: hsl(245 82% 67%);
+  }
+
+  28.571% {
+    background: hsl(347 77% 60%);
+  }
+
+  42.857% {
+    background: hsl(42 84% 61%);
+  }
+
+  57.142% {
+    background: hsl(231 98% 65%);
+  }
+
+  71.428% {
+    background: hsl(161 90% 43%);
+  }
+
+  85.714% {
+    background: hsl(240 5% 26%);
+  }
+}
+
+@keyframes loader-shadow-color-ani {
+  0%,
+  100% {
+    background: hsl(212 100% 45% / 50%);
+  }
+
+  14.285% {
+    background: hsl(245 82% 67% / 50%);
+  }
+
+  28.571% {
+    background: hsl(347 77% 60% / 50%);
+  }
+
+  42.857% {
+    background: hsl(42 84% 61% / 50%);
+  }
+
+  57.142% {
+    background: hsl(231 98% 65% / 50%);
+  }
+
+  71.428% {
+    background: hsl(161 90% 43% / 50%);
+  }
+
+  85.714% {
+    background: hsl(240 5% 26% / 50%);
   }
 }
 </style>

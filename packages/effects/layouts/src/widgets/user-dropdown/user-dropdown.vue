@@ -117,7 +117,6 @@ const {
   globalLogoutShortcutKey,
   globalLockScreenShortcutKey,
   globalSearchShortcutKey,
-  isDark,
   preferencesButtonPosition,
 } = usePreferences();
 const { refresh } = useRefresh();
@@ -272,7 +271,6 @@ function handleGlobalSearch() {
 // 主题切换
 function handleThemeToggleSelect(event?: Event) {
   event?.preventDefault();
-  updatePreferences({ theme: { mode: isDark.value ? 'light' : 'dark' } });
 }
 
 // 时区

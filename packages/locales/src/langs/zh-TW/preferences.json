@@ -139,6 +139,7 @@
     "fontSize": "字型大小",
     "fontSizeTip": "調整全域性字型大小，即時預覽效果",
     "light": "淺色",
+    "paper": "羊毛紙",
     "dark": "深色",
     "darkSidebar": "深色側邊欄",
     "darkSidebarTip": "當主題為淺色，佈局不為水平選單或不為內容全屏時可開啟",

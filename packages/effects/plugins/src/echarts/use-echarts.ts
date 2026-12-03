@@ -161,19 +161,14 @@ function useEcharts(chartRef: Ref<EchartsUIType>) {
     if (isElHidden(el)) {
       return;
     }
-    chartInstance?.resize({
-      animation: {
-        duration: 300,
-        easing: 'quadraticIn',
-      },
-    });
+    chartInstance?.resize();
   }
 
   watch([width, height], () => {
     resizeHandler?.();
   });
 
-  useResizeObserver(chartRef as never, resizeHandler);
+  useResizeObserver(chartRef as never, resize);
 
   watch([isDark, isActiveRef], () => {
     if (chartInstance && unref(isActiveRef)) {

@@ -434,6 +434,9 @@ $namespace: vben;
   overflow: hidden;
   text-overflow: ellipsis;
   font-size: var(--menu-font-size) !important;
+  font-weight: 500;
+  line-height: 1;
+  transform: translateY(0.5px);
   white-space: nowrap;
   opacity: 1;
 }
@@ -446,6 +449,8 @@ $namespace: vben;
 .#{$namespace}-menu {
   --menu-title-width: 140px;
   --menu-item-icon-size: var(--font-size-base, 16px);
+  --menu-item-icon-gap: 12px;
+  --menu-item-icon-color: hsl(var(--muted-foreground));
   --menu-item-height: 38px;
   --menu-item-padding-y: 21px;
   --menu-item-padding-x: 12px;
@@ -458,7 +463,7 @@ $namespace: vben;
   --menu-item-collapse-margin-y: 4px;
   --menu-item-collapse-margin-x: 0px;
   --menu-item-radius: 0px;
-  --menu-item-indent: 16px;
+  --menu-item-indent: 24px;
 
   &.is-dark {
     --menu-background-color: hsl(var(--menu));
@@ -580,11 +585,11 @@ $namespace: vben;
         }
 
         & > .#{$namespace}-sub-menu-content {
-          padding-left: calc(var(--menu-item-indent) - 8px);
+          padding-left: calc(var(--menu-item-indent) - 4px);
         }
       }
       & > .#{$namespace}-menu-item {
-        padding-left: calc(var(--menu-item-indent) - 8px);
+        padding-left: calc(var(--menu-item-indent) - 4px);
       }
     }
   }
@@ -724,7 +729,9 @@ $namespace: vben;
     flex-shrink: 0;
     width: var(--menu-item-icon-size);
     height: var(--menu-item-icon-size);
-    margin-right: 8px;
+    margin-right: var(--menu-item-icon-gap);
+    color: var(--menu-item-icon-color);
+    fill: var(--menu-item-icon-color);
     vertical-align: middle;
     text-align: center;
   }
@@ -735,10 +742,20 @@ $namespace: vben;
 
   @include menu-item;
 
+  .#{$namespace}-menu__icon {
+    color: var(--menu-item-icon-color);
+    fill: var(--menu-item-icon-color);
+  }
+
   &.is-active {
     fill: var(--menu-item-active-color);
 
     @include menu-item-active;
+
+    .#{$namespace}-menu__icon {
+      color: var(--menu-item-icon-color);
+      fill: var(--menu-item-icon-color);
+    }
   }
 
   &__content {
@@ -804,6 +821,11 @@ $namespace: vben;
   list-style: none;
   background: var(--menu-submenu-background-color);
   fill: var(--menu-item-color);
+
+  .#{$namespace}-menu__icon {
+    color: var(--menu-item-icon-color);
+    fill: var(--menu-item-icon-color);
+  }
 
   &.is-active {
     div[data-state='open'] > .#{$namespace}-sub-menu-content,

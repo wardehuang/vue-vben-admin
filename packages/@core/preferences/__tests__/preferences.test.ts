@@ -580,6 +580,10 @@ describe('isDarkTheme', () => {
     expect(isDarkTheme('light')).toBe(false);
   });
 
+  it('should return false for paper theme', () => {
+    expect(isDarkTheme('paper')).toBe(false);
+  });
+
   it('should return system preference for auto theme', () => {
     vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
       addEventListener: vi.fn(),

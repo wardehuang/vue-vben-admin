@@ -24,10 +24,11 @@ function updateCSSVariables(preferences: Preferences) {
 
   const { builtinType, mode, radius } = theme;
 
-  // html 设置 dark 类
+  // html 设置 dark / paper 类
   if (Reflect.has(theme, 'mode')) {
     const dark = isDarkTheme(mode);
     root.classList.toggle('dark', dark);
+    root.classList.toggle('paper', mode === 'paper');
   }
 
   // html 设置 data-theme=[builtinType]
@@ -132,6 +133,9 @@ function updateMainColorVariables(preference: Preferences) {
 }
 
 function isDarkTheme(theme: string) {
+  if (theme === 'paper') {
+    return false;
+  }
   let dark = theme === 'dark';
   if (theme === 'auto') {
     dark = window.matchMedia('(prefers-color-scheme: dark)').matches;

@@ -27,6 +27,7 @@ async function viteInjectAppLoadingPlugin(
   <script data-app-loading="inject-js">
   var theme = localStorage.getItem(${cacheName});
   document.documentElement.classList.toggle('dark', /dark/.test(theme));
+  document.documentElement.classList.toggle('paper', /paper/.test(theme));
 </script>
 `;
 

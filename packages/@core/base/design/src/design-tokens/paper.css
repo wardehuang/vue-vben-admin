@@ -1,0 +1,74 @@
+/**
+ * Wool paper / 羊毛纸
+ * Same surface hierarchy as light: page is a step darker,
+ * header / sidebar / cards share one lighter parchment.
+ * Primary / ring stay on builtinType.
+ */
+html.paper,
+html.paper .light {
+  --background: 48 42% 96.2%;
+  --background-deep: 45 32% 92.2%;
+  --foreground: 34.29 8.43% 16.27%;
+
+  --card: 48 42% 96.2%;
+  --card-foreground: 34.29 8.43% 16.27%;
+
+  --popover: 48 50% 97.2%;
+  --popover-foreground: 34.29 8.43% 16.27%;
+
+  --muted: 44 28% 88.5%;
+  --muted-foreground: 32.31 6.34% 40.2%;
+
+  --secondary: 46 36% 94.5%;
+  --secondary-foreground: 34.29 8.43% 16.27%;
+
+  --accent: 44 28% 88.5%;
+  --accent-dark: 44 24% 81.5%;
+  --accent-darker: 42 22% 79%;
+  --accent-lighter: 46 36% 94.5%;
+  --accent-hover: 44 28% 88.5%;
+  --accent-foreground: 34.29 8.43% 16.27%;
+
+  --heavy: 44 24% 81.5%;
+  --heavy-foreground: var(--accent-foreground);
+
+  --border: 44 20% 85.5%;
+  --input: 44 24% 81.5%;
+  --input-placeholder: 32.31 6.53% 60.98%;
+  --input-background: 48 42% 96.2%;
+
+  --info: 46 36% 94.5%;
+  --info-foreground: 32.31 6.53% 60.98%;
+
+  --sidebar: 48 42% 96.2%;
+  --sidebar-deep: 48 42% 96.2%;
+  --menu: var(--sidebar);
+  --header: 48 42% 96.2%;
+
+  --overlay-content: 48 42% 96.2% / 45%;
+
+  color-scheme: light;
+}
+
+html.paper,
+html.paper body {
+  background-color: hsl(var(--background-deep));
+  background-image: url('./paper-grain.png');
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+html.paper .bg-background-deep,
+html.paper [data-layout-region='scroll'],
+html.paper .bg-header {
+  background-image: url('./paper-grain.png');
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+html.paper .bg-sidebar,
+html.paper .bg-sidebar-deep {
+  background-image: url('./paper-grain-iso.png');
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
